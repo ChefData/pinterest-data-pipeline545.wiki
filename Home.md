@@ -4,7 +4,7 @@ Pinterest crunches billions of data points daily to decide how to provide more v
 
 This walkthrough will describe using the AWS Cloud to emulate Pinterest's data processing system. This walkthrough will explain the following:
 
-- [Part 1](Walkthrough_part_1_EC2_Kafka) will describe how to configure a `EC2 Kafka client`.
+- [Part 1](1:-Configure-Amazon-EC2-instance-to-use-as-Apache-Kafka-machine) will describe how to configure a `EC2 Kafka client`.
 - [Part 2](Walkthrough_part_2_MSK_S3) will describe how to connect an `MSK cluster` to an `S3 bucket`.
 - [Part 3](Walkthrough_part_3_API) will describe configuring an `API` in `API Gateway`.
 - [Part 4](Walkthrough_part_4_ETL_Databricks) will describe how to read, clean and query data on `Databricks`.
