@@ -1,30 +1,3 @@
-Pinterest crunches billions of data points daily to decide how to provide more value to its users.
-
-This walkthrough will describe using the AWS Cloud to emulate Pinterest's data processing system. This walkthrough will explain the following:
-
-- [Part 1](Walkthrough_part_1_EC2_Kafka) will describe how to configure a `EC2 Kafka client`.
-- [Part 2](Walkthrough_part_2_MSK_S3) will describe how to connect an `MSK cluster` to an `S3 bucket`.
-- [Part 3](Walkthrough_part_3_API) will describe configuring an `API` in `API Gateway`.
-- [Part 4](Walkthrough_part_4_ETL_Databricks) will describe how to read, clean and query data on `Databricks`.
-- [Part 5](Walkthrough_part_5_Airflow) will describe how to orchestrate `Databricks` Workloads on `MWAA`.
-- [Part 6](Walkthrough_part_6_Streaming) will describe how to send streaming data to `Kinesis` and read this data in `Databricks`.
-
-## Table of Contents
-
-- [Batch Processing](#batch-processing)
-- [Technologies used](#technologies-used)
-  - [Amazon RDS](#amazon-rds)
-  - [Amazon EC2](#amazon-ec2)
-  - [Apache Kafka](#apache-kafka)
-  - [AWS IAM](#aws-iam)
-- [Setting up permissions](#setting-up-permissions)
-  - [Connect to the EC2 instance](#connect-to-the-ec2-instance)
-  - [Set up Kafka on the EC2 instance](#set-up-kafka-on-the-ec2-instance)
-  - [Setting up IAM authentication](#setting-up-iam-authentication)
-  - [Setting up CLASSPATH environment variable](#setting-up-classpath-environment-variable)
-  - [Configure Kafka client to use AWS IAM](#configure-kafka-client-to-use-aws-iam)
-- [Conclusion](#conclusion)
-
 ## Batch Processing
 
 Batch processing is a technique in which collected data is processed and stored in chunks or batches at scheduled intervals. Unlike real-time processing, where data is handled as it arrives, batch processing involves processing accumulated data over a specific period. Batch processing is suitable for scenarios where the delay between data collection and processing is acceptable, and real-time responsiveness is not critical. It offers advantages regarding resource efficiency, scalability, and ease of management for systematic and controlled processing of large volumes of data.
