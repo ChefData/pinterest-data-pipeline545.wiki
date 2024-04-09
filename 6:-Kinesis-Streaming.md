@@ -1,33 +1,6 @@
 # Streaming data to Kinesis
 
-The following wiki will describe the process of setting up AWS Kinesis Data Streams in order to send streaming data and then read that data in Databricks for processing.
-
-## Technologies used
-
-### Apache Spark Structured Streaming
-
-Apache Spark Structured Streaming is a near-real-time processing engine that offers end-to-end fault tolerance with exact-once processing guarantees using familiar Spark APIs. Structured Streaming lets you express computation on streaming data in the same way you express batch computation on static data. The Structured Streaming engine performs the computation incrementally and continuously updates the result as streaming data arrives.
-
-It allows developers and data engineers to process and analyse real-time data using the same high-level, SQL-like programming constructs as batch processing in Apache Spark. Structured Streaming leverages the structured APIs provided by Apache Spark, including DataFrames and Datasets. This allows users to express their stream processing logic in a declarative and SQL-like manner, making it accessible to both SQL users and those familiar with traditional batch processing.
-
-One of the key advantages of Structured Streaming is its unified programming model for batch and streaming processing. Developers can use the same code to express transformations, aggregations, and analytics, whether working with batch data or real-time streams.
-Databricks supports structured streaming, enabling real-time data processing and analytics. This project builds a continuous application that processes and analyses data as it arrives.
-
-### Apache Delta Lake
-
-Delta Lake is an open-source storage layer that brings ACID transactions to Apache Spark and big data workloads. Databricks provides seamless integration with Delta Lake, enabling reliable and scalable data lake solutions. Delta Lake can be used with Structured Streaming for reliable and scalable stream processing.
-
-### AWS Kinesis
-
-Amazon Kinesis is a platform that enables real-time processing of streaming data at scale. It provides various services, such as Amazon Kinesis Streams, Amazon Kinesis Firehose, and Amazon Kinesis Analytics, which allow users to ingest, process, and analyse large volumes of data in real time.
-
-- Amazon Kinesis Streams allows you to collect and process real-time data streams.
-- Firehose simplifies the process of loading streaming data into AWS services.
-- Analytics facilitates the real-time analysis of streaming data using SQL queries.
-
-![Alt text](README_Images/Kinesis_Data_Streams.png)
-
-Amazon Kinesis Streams enables real-time processing of streaming data at scale. It allows you to ingest and process large volumes of data continuously and in near real-time. Kinesis Streams allows you to create data streams, which are sequences of data records. These records can be anything from logs and application-generated events to sensor data and social media feeds. A stream is divided into shards, which are the basic unit of storage and throughput in Kinesis Streams. Each shard provides a fixed amount of capacity for both read and write operations. The number of shards determines the stream's capacity. Kinesis Streams can be easily integrated with other AWS services, such as Amazon S3, to build end-to-end streaming data processing solutions.
+This wiki details the process of creating a real-time streaming data pipeline using AWS Kinesis. It runs through the process of creating Kinesis data streams and how to create an API to send data to those streams. By utilising databricks, the streams were read, transformed and loaded into Delta tables where further processing can be conducted and ready for analysis.
 
 ## Create data streams using Kinesis Data Streams
 
@@ -500,7 +473,3 @@ The delta tables are uploaded within Databricks to Catalogs/hive_metastore/defau
 ![Alt text](README_Images/catalog_delta_pin.png)
 ![Alt text](README_Images/catalog_delta_geo.png)
 ![Alt text](README_Images/catalog_delta_user.png)
-
-## Conclusion
-
-This walkthrough details the process of creating a real-time streaming data pipeline using AWS Kinesis. It runs through the process of creating Kinesis data streams and how to create an API to send data to those streams. By utilising databricks, the streams were read, transformed and loaded into Delta tables where further processing can be conducted and ready for analysis.
