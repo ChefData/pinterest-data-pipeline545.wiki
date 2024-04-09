@@ -1,61 +1,12 @@
-## Batch Processing
+# Configure Amazon EC2 instance to use as Apache Kafka machine
 
-Batch processing is a technique in which collected data is processed and stored in chunks or batches at scheduled intervals. Unlike real-time processing, where data is handled as it arrives, batch processing involves processing accumulated data over a specific period. Batch processing is suitable for scenarios where the delay between data collection and processing is acceptable, and real-time responsiveness is not critical. It offers advantages regarding resource efficiency, scalability, and ease of management for systematic and controlled processing of large volumes of data.
+This wiki delves into the integration of Amazon RDS, Amazon EC2, Apache Kafka, and AWS IAM within the project. Amazon RDS, a fully managed relational database service, stores data resembling information received by the Pinterest API. Amazon EC2 serves as the host for the Apache Kafka machine, while Kafka, with its high-throughput and fault-tolerant design, is utilised for building data pipelines.
 
-Data is collected over a predefined period, such as hourly, daily, or weekly intervals. Once a batch of data is gathered, it is processed as a group. Processing often involves running predefined operations or tasks on the entire batch. Typical tasks include sorting, filtering, aggregating, and transforming the data. Batch processing is typically scheduled at specific times, often during non-peak hours, to minimise impact on system resources. Batch processing is resource-efficient, allowing the system to process data in large volumes without real-time responsiveness. Once processing is complete, the results are typically stored or outputted to a destination, such as a database, data warehouse, or another file. Output data may be used for reporting, analysis, or other downstream processes.
+The AWS IAM service ensures secure access control for AWS resources. The configuration of the EC2 instance as an Apache Kafka machine is meticulously explained, covering aspects such as setting up permissions, connecting to the EC2 instance, and installing necessary packages like Java and Kafka.
 
-Pinterest employs batch processing in its data analytics and optimisation aspects. While real-time streaming is crucial for immediate user interactions and recommendations, batch processing plays a significant role in tasks that can be performed periodically or don't require instant responses.
+Additionally, the wiki outlines the steps for IAM authentication setup, including downloading the IAM MSK authentication package and configuring the CLASSPATH environment variable. The client EC2 machine is configured to use AWS IAM for authentication, enhancing security measures.
 
-Pinterest likely uses batch processing for tasks that do not require immediate responses and can be efficiently performed in scheduled intervals. This approach allows them to systematically manage and analyse large volumes of data, providing valuable insights for business intelligence, model training, and overall platform optimisation.
-Batch processing may allow Pinterest to gather large volumes of data, perform complex analytics, and generate comprehensive reports for business insights. Before analysis or reporting, raw data often needs to be cleaned, transformed, or aggregated. Batch processing may enable Pinterest to preprocess data in batches, ensuring it is in the desired format for subsequent analyses. Pinterest likely utilises batch processing to transfer and process data for storage in data warehouses. Data warehousing would enable Pinterest to store historical data and perform in-depth strategic planning and decision-making analyses.
-
-## Technologies used
-
-[Part 1](Walkthrough_part_1_EC2_Kafka) will give an overview of how this project used [Amazon RDS](Walkthrough_part_1_EC2_Kafka#amazon-rds), [Amazon EC2](Walkthrough_part_1_EC2_Kafka#amazon-ec2), [Apache Kafka](Walkthrough_part_1_EC2_Kafka#apache-kafka), and [AWS IAM](Walkthrough_part_1_EC2_Kafka#aws-iam)
-
-[Part 2](Walkthrough_part_2_MSK_S3) will give an overview of how this project used [Amazon MSK](Walkthrough_part_2_MSK_S3#amazon-msk) and [Amazon S3](Walkthrough_part_2_MSK_S3#amazon-s3)
-
-[Part 3](Walkthrough_part_3_API) will give an overview of how this project used [Amazon API Gateway](Walkthrough_part_3_API#amazon-api-gateway) and [Confluent REST Proxy for Kafka](Walkthrough_part_3_API#confluent-rest-proxy-for-kafka)
-
-[Part 4](Walkthrough_part_4_ETL_Databricks) will give an overview of how this project used [Apache Spark](Walkthrough_part_4_ETL_Databricks#apache-spark) and [Databricks](Walkthrough_part_4_ETL_Databricks#databricks)
-
-[Part 5](Walkthrough_part_5_Airflow) will give an overview of how this project used [Apache Airflow](Walkthrough_part_4_ETL_Databricks#apache-airflow) and [Amazon MWAA](Walkthrough_part_4_ETL_Databricks#amazon-mwaa)
-
-[Part 6](Walkthrough_part_6_Streaming) will give an overview of how this project used [Apache Spark Structured Streaming](Walkthrough_part_6_Streaming#apache-spark-structured-streaming), [Apache Delta Lake](Walkthrough_part_6_Streaming#apache-delta-lake) and [AWS Kinesis](Walkthrough_part_6_Streaming#aws-kinesis)
-
-### Amazon RDS
-
-Amazon Relational Database Service (Amazon RDS) is a fully managed relational database service provided by Amazon Web Services (AWS). It simplifies setting up, operating, and scaling a relational database in the cloud. RDS supports various popular relational database engines, including MySQL, PostgreSQL, MariaDB, Oracle, and Microsoft SQL Server. Users can choose the database engine that best suits their application requirements. A MySQL database engine was used for this project.
-
-Developers, businesses, and enterprises widely use Amazon RDS to deploy and manage relational databases in a scalable, secure, and cost-effective manner. Its managed nature simplifies many aspects of database administration and allows users to focus on building and optimising their applications.
-
-This project uses an RDS database containing three tables resembling data received by the Pinterest API when a POST request is made by a user uploading data to Pinterest.
-
-### Amazon EC2
-
-Amazon Elastic Compute Cloud (Amazon EC2) is a web service provided by AWS that offers resizable compute capacity in the cloud. EC2 allows users to run virtual servers, known as instances, to host their applications and workloads. EC2 instances are typically accessed using secure shell (SSH) for Linux instances or Remote Desktop Protocol (RDP) for Windows instances. Key pairs are used to connect to instances securely.
-
-This project uses an Amazon EC2 instance as an Apache Kafka machine.
-
-### Apache Kafka
-
-Apache Kafka is an open-source distributed event streaming platform designed for high-throughput, fault-tolerant, and scalable data streaming. Kafka is widely used for building data pipelines and streaming applications.
-
-Messages in Kafka are organised into topics, which are logical channels or categories. Kafka follows a publish-subscribe messaging model. Producers publish messages to topics, and consumers subscribe to topics to receive and process those messages. Topics help organise and categorise data flow, allowing for scalable and flexible data distribution. Each message is associated with a topic divided into partitions for parallel processing.
-
-While Apache Kafka is primarily designed for real-time streaming and event-driven architectures, it can be used in conjunction with other tools for batch-processing scenarios.
-
-During this project, a topic will be created for each of the three tables in the RDS database. Each topic acts as a logical channel for a specific type of data. The data will be ingested into the Kafka topics. Then, a batch processing framework (e.g., Apache Spark) will be utilised to consume data from the Kafka topics and process the data in batches. The processed results will be stored in a data lakehouse on Databricks.
-
-### AWS IAM
-
-AWS Identity and Access Management (IAM) is a web service that allows you to control access to AWS resources securely. IAM enables the management of users, groups, roles, and their corresponding access permissions within the AWS environment. IAM plays a crucial role in ensuring the security of AWS resources by providing a centralised and granular way to manage and control access.
-
-This project uses IAM roles and groups to implement the principle of least privilege and follow security best practices in AWS environments to protect all other users.
-
-## Configure Amazon EC2 instance to use as Apache Kafka machine
-
-The following walkthrough will describe configuring an Amazon `EC2` instance to use as an `Apache Kafka` machine.
+This wiki equips users with a detailed understanding of emulating Pinterest's data processing system through batch processing on the AWS Cloud. The combination of Amazon RDS, Amazon EC2, Apache Kafka, and AWS IAM forms a robust framework for handling large volumes of data systematically and efficiently, providing valuable insights for business intelligence, model training, and overall platform optimisation.
 
 ### Setting up permissions
 
@@ -259,13 +210,3 @@ On the client `EC2` machine:
     ```
 
 - Once the previous text has been inserted into the `client.properties` file, save the changes before exiting.
-
-## Conclusion
-
-In conclusion, this walkthrough delves into the integration of Amazon RDS, Amazon EC2, Apache Kafka, and AWS IAM within the project. Amazon RDS, a fully managed relational database service, stores data resembling information received by the Pinterest API. Amazon EC2 serves as the host for the Apache Kafka machine, while Kafka, with its high-throughput and fault-tolerant design, is utilised for building data pipelines.
-
-The AWS IAM service ensures secure access control for AWS resources. The configuration of the EC2 instance as an Apache Kafka machine is meticulously explained, covering aspects such as setting up permissions, connecting to the EC2 instance, and installing necessary packages like Java and Kafka.
-
-Additionally, the walkthrough outlines the steps for IAM authentication setup, including downloading the IAM MSK authentication package and configuring the CLASSPATH environment variable. The client EC2 machine is configured to use AWS IAM for authentication, enhancing security measures.
-
-This walkthrough equips users with a detailed understanding of emulating Pinterest's data processing system through batch processing on the AWS Cloud. The combination of Amazon RDS, Amazon EC2, Apache Kafka, and AWS IAM forms a robust framework for handling large volumes of data systematically and efficiently, providing valuable insights for business intelligence, model training, and overall platform optimisation.
